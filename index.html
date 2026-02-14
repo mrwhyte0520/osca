@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 de Febrero — Oscarina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-live="polite">
+    <section class="screen" id="screen-letter" data-active="true">
+      <div class="card">
+        <header class="card__header">
+          <div class="badge" id="date-badge">14 de febrero</div>
+          <h1 class="title">Una carta para <span class="name-highlight" id="name-highlight-letter">Oscarina</span></h1>
+          <p class="subtitle">Primero abre la carta. Luego, tu nombre completo será la llave.</p>
+        </header>
+
+        <div class="envelope" aria-hidden="true">
+          <img class="envelope__photo" src="foto.jpg" alt="" loading="lazy" />
+          <div class="envelope__shade"></div>
+          <div class="envelope__top"></div>
+          <div class="envelope__paper"></div>
+        </div>
+
+        <div class="letter" id="letter" hidden>
+          <p>
+            Hola <span class="name-highlight">Reina</span>,
+          </p>
+          <div class="love-note" role="note">
+            <span class="love-note__typed" id="love-typed"></span><span class="love-note__cursor" aria-hidden="true"></span>
+            <span class="love-note__rotator" id="love-rotator" aria-hidden="true"></span>
+          </div>
+
+          <form class="unlock" id="unlock-form" autocomplete="off">
+            <label class="field">
+              <span class="field__label">Solo el nombre y el apellido de la persona mas bonita de este fking mundo (clave)</span>
+              <div class="field__row">
+                <input class="field__input" id="unlock-name" type="password" inputmode="text" placeholder="Tu clave" required />
+                <button class="btn btn--ghost btn--icon" type="button" id="btn-toggle-visibility" aria-label="Mostrar u ocultar clave" title="Mostrar/ocultar">Mostrar</button>
+              </div>
+            </label>
+
+            <div class="unlock__actions">
+              <button class="btn btn--primary" type="submit">Entrar</button>
+              <button class="btn btn--ghost" type="button" id="btn-reset">Reiniciar</button>
+            </div>
+
+            <p class="hint" id="unlock-hint" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="btn-open">Abrir carta</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="reveal" id="reveal" hidden>
+    <div class="reveal__overlay"></div>
+    <div class="reveal__stage" role="dialog" aria-modal="true" aria-label="Carta">
+      <div class="reveal__envelope" aria-hidden="true">
+        <div class="reveal__env-top"></div>
+        <div class="reveal__env-body"></div>
+      </div>
+
+      <article class="reveal__paper" role="document">
+        <div class="reveal__paper-inner readable" id="reveal-message">
+          No se en realidad por dónde empezar porque no acostumbro a hacer cartas pero, siempre hay una primera vez, bueno mi amor quiero decirte que de esta forma expreso mi más sincero amor hacia a ti, no sé si es una enseñanza de Dios pero en realidad yo acostumbro a expresar mi amor hacia a ti con dinero o con cosas lujosas aveces para impresionarte o aveces solo quiero que estés cómoda el punto es que, me tome 5 días creando este página para ti la hice con unos de tus colores favoritos y con mucho amor porque de verdad te amo mucho, aveces me siento raro como hemos avanzado tan rápido juntos si antes te veía tan lejos de mí y aunque aveces no actuó o hago lo que esperas que yo hago de verdad todos los días que me levanto trato de ser mejor para ti, por qué mi mayor deseo es ser el hombre ideal para tu vida después de Cristo, y créeme que todos los días lo intento, no se si hoy tendré dinero para hacerte el mayor regalo de la vida pero como dijo Pedro en la biblia : de lo que tengo te doy y hoy es amor, perdón si te he hecho sentir mal, perdón si te has sentido incómoda, ofendida o lo que sea conmigo, de verdad si lo has sentido no lo hice con esa intención, gracias por darme la oportunidad de pasar un 14 de febrero contigo ( aunque resalte la fecha, te dejé un mensaje escondido en la fecha de la página cuando salgas lo tocas ) gracias por cuidarme y amarme créeme que solamente con tu atención es el regalo más bonito que me puedes dar, Te AMO, QUIERO, ADMIRO tu persona Oscarina Valoy, Gracias por leer
+        </div>
+        <div class="reveal__actions">
+          <button class="btn btn--primary" type="button" id="btn-reveal-continue">Continuar</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog card" role="document">
+      <header class="card__header">
+        <div class="badge">Un mensajito</div>
+        <h3 class="title" id="confirm-modal-title">Antes de abrir la carta</h3>
+        <p class="subtitle">Steven te dejó un mensajito. ¿Quieres verlo?</p>
+      </header>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" id="btn-confirm-no">Aún no</button>
+        <button class="btn btn--primary" type="button" id="btn-confirm-yes">Sí, abrir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="date-modal" role="dialog" aria-modal="true" aria-labelledby="date-modal-title" hidden>
+    <div class="modal__overlay" data-date-modal-close></div>
+    <div class="modal__dialog card" role="document">
+      <header class="card__header">
+        <div class="badge">Para ti</div>
+        <h3 class="title" id="date-modal-title">Un recordatorio</h3>
+        <p class="subtitle">No solo hice esto para el 14 de febrero lo hizo para que lo recuerdes cada vez que te levantes por eso la fecha de este apartado sigue corriendo</p>
+      </header>
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" id="btn-date-modal-ok">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
